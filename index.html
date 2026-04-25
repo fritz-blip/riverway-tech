@@ -8,6 +8,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S50XE7QSK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6S50XE7QSK');
+</script>
+
 <style>
   /* ---------- Design tokens (from the Riverway brand pack) ---------- */
   :root {
@@ -859,6 +869,13 @@
         body,
       });
       if (!res.ok) throw new Error('Network error');
+      // Track successful submissions in GA4
+      if (typeof gtag === 'function') {
+        gtag('event', 'contact_form_submit', {
+          event_category: 'engagement',
+          event_label: 'contact'
+        });
+      }
       status.textContent = "Thanks — we'll be in touch shortly.";
       form.reset();
       generateCaptcha();
